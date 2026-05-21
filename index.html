@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจัดการคิวร้านตัดผม Cloud Realtime</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h2>💈 ระบบบันทึกรายรับร้านตัดผม & ตรวจสลิป (Cloud v2) 💈</h2>
+    
+    <div class="control-header">
+        <div class="date-picker-box">
+            <label for="queue-date">เลือกวันที่ดูข้อมูล: </label>
+            <input type="date" id="queue-date" onchange="loadDataByDate()">
+        </div>
+        <button class="btn-add" onclick="addCustomerRow()">➕ เพิ่มลูกค้า</button>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 6%;">ลำดับ</th>
+                    <th style="width: 24%;">ชื่อลูกค้า</th>
+                    <th style="width: 12%;">ตัดผม (250.-)</th>
+                    <th style="width: 12%;">สระผม (50.-)</th>
+                    <th style="width: 16%;">ยอดรวม (บาท)</th>
+                    <th style="width: 18%;">หลักฐานการโอน (สลิป)</th>
+                    <th style="width: 12%;">จัดการ</th>
+                </tr>
+            </thead>
+            <tbody id="customer-rows">
+                </tbody>
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="4" style="text-align: right;">ยอดรวมทั้งหมดทุกคิว:</td>
+                    <td id="grand-total" style="color: #4ade80; font-size: 22px;">0</td>
+                    <td colspan="2">บาท</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div id="slip-modal" class="modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modal-img">
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
